@@ -1,11 +1,11 @@
-import { createSelector, createSlice } from '@reduxjs/toolkit'
+import { createSelector, createSlice } from "@reduxjs/toolkit"
 
 export const COUPONS = { MURAKOZE10: 0.1, ISOKO20: 0.2 }
 
 const initialState = { items: [], coupon: null, couponError: null }
 
 const cartSlice = createSlice({
-  name: 'cart',
+  name: "cart",
   initialState,
   reducers: {
     itemAdded(state, action) {
@@ -35,24 +35,48 @@ const cartSlice = createSlice({
         state.coupon = code
         state.couponError = null
       } else {
-        state.couponError = code ? `“${code}” is not a valid coupon.` : 'Enter a coupon code first.'
+        state.couponError = code ? `“${code}” is not a valid coupon.` : "Enter a coupon code first."
       }
     },
     couponRemoved(state) {
       state.coupon = null
       state.couponError = null
     },
-    couponErrorCleared(state) { state.couponError = null },
-    cartCleared() { return initialState },
+    couponErrorCleared(state) {
+      state.couponError = null
+    },
+    cartCleared() {
+      return initialState
+    },
   },
 })
 
-export const { itemAdded, quantityChanged, itemRemoved, couponSubmitted, couponRemoved, couponErrorCleared, cartCleared } = cartSlice.actions
+export const {
+  itemAdded,
+  quantityChanged,
+  itemRemoved,
+  couponSubmitted,
+  couponRemoved,
+  couponErrorCleared,
+  cartCleared,
+} = cartSlice.actions
 export default cartSlice.reducer
 
 export const selectCartItems = (state) => state.cart.items
-export const selectCartCount = createSelector([selectCartItems], (items) => items.reduce((count, item) => count + item.qty, 0))
-export const selectSubtotal = createSelector([selectCartItems], (items) => items.reduce((sum, item) => sum + item.price * item.qty, 0))
-export const selectDiscount = createSelector([selectSubtotal, (state) => state.cart.coupon], (subtotal, coupon) => Math.round(subtotal * (COUPONS[coupon] ?? 0) * 100) / 100)
-export const selectDeliveryFee = createSelector([selectSubtotal], (subtotal) => subtotal === 0 || subtotal >= 50 ? 0 : 3)
-export const selectTotal = createSelector([selectSubtotal, selectDiscount, selectDeliveryFee], (subtotal, discount, delivery) => Math.max(0, subtotal - discount + delivery))
+export const selectCartCount = createSelector([selectCartItems], (items) =>
+  items.reduce((count, item) => count + item.qty, 0),
+)
+export const selectSubtotal = createSelector([selectCartItems], (items) =>
+  items.reduce((sum, item) => sum + item.price * item.qty, 0),
+)
+export const selectDiscount = createSelector(
+  [selectSubtotal, (state) => state.cart.coupon],
+  (subtotal, coupon) => Math.round(subtotal * (COUPONS[coupon] ?? 0) * 100) / 100,
+)
+export const selectDeliveryFee = createSelector([selectSubtotal], (subtotal) =>
+  subtotal === 0 || subtotal >= 50 ? 0 : 3,
+)
+export const selectTotal = createSelector(
+  [selectSubtotal, selectDiscount, selectDeliveryFee],
+  (subtotal, discount, delivery) => Math.max(0, subtotal - discount + delivery),
+)
