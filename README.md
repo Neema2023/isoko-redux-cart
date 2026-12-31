@@ -3,6 +3,7 @@
 Isoko is a simple online shopping application built for the Week 10 Redux Toolkit workshop. Users can browse grocery products, add them to their shopping cart, manage quantities, and apply discount coupons.
 
 ## Technologies
+
 - React 19 + Vite
 - Tailwind CSS v4
 - Redux Toolkit
@@ -11,6 +12,7 @@ Isoko is a simple online shopping application built for the Week 10 Redux Toolki
 - Axios
 
 ## Features
+
 - Display grocery products from DummyJSON API.
 - Add products to the shopping cart.
 - Increase and decrease product quantities.
@@ -34,12 +36,15 @@ npm run dev
 ```
 
 ## Demo Coupons
+
 - MURAKOZE10 – 10% discount.
 - ISOKO20 – 20% discount.
 
 ## Team Members
+
 - ZANINKA Neema
-- 
+-
 
 ## API
+
 https://dummyjson.com/products/category/groceries
